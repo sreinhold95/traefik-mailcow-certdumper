@@ -1,20 +1,19 @@
-FROM docker:latest
+FROM node:22-alpine
 
-LABEL maintainer="Max Henkel <mh@maxhenkel.de>"
+LABEL org.opencontainers.image.source="https://github.com/sreinhold95/traefik-mailcow-certdumper"
+LABEL org.opencontainers.image.description="Dumps certificates from Traefik's acme.json for mailcow, grommunio and other mail servers"
+
+# docker CLI for RELOAD_MODE=mailcow / command (only used when the socket is mounted)
+RUN apk add --no-cache docker-cli
 
 WORKDIR /certdumper/
 
-RUN apk add --update nodejs yarn
+COPY package.json yarn.lock ./
 
-COPY package.json .
-COPY yarn.lock .
+RUN yarn install --production --frozen-lockfile --silent && yarn cache clean
 
-RUN yarn install --production --silent
+COPY index.js .
 
-COPY . .
-
-ENV NODE_ENV production
-
-ENTRYPOINT []
+ENV NODE_ENV=production
 
 CMD ["node", "index.js"]
