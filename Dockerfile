@@ -1,4 +1,4 @@
-FROM node:22-alpine
+FROM node:24-alpine
 
 LABEL org.opencontainers.image.source="https://github.com/sreinhold95/traefik-mailcow-certdumper"
 LABEL org.opencontainers.image.description="Dumps certificates from Traefik's acme.json for mailcow, grommunio and other mail servers"
